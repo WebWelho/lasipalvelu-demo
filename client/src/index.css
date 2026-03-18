@@ -1,0 +1,291 @@
+/* ============================================================
+   NILSIÄN LASIPALVELU — Crystal Precision Design System
+   Design Philosophy: High-Contrast Modernism with Glass Metaphors
+   - Near-black primary, electric sky-blue accent, warm amber CTAs
+   - Space Grotesk headings + Inter body
+   - Sharp edges, glass-morphism effects, diagonal cuts
+   ============================================================ */
+
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+
+:root {
+  /* Crystal Precision palette */
+  --primary: oklch(0.12 0.01 250);           /* near-black */
+  --primary-foreground: oklch(1 0 0);         /* white */
+  --accent: oklch(0.58 0.18 230);             /* electric sky blue */
+  --accent-foreground: oklch(1 0 0);
+  --amber: oklch(0.72 0.14 65);              /* warm amber CTA */
+  --amber-dark: oklch(0.60 0.14 65);
+
+  --radius: 0.5rem;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.12 0.01 250);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.12 0.01 250);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.12 0.01 250);
+  --secondary: oklch(0.96 0.01 220);
+  --secondary-foreground: oklch(0.22 0.02 250);
+  --muted: oklch(0.96 0.01 220);
+  --muted-foreground: oklch(0.50 0.02 240);
+  --border: oklch(0.90 0.01 220);
+  --input: oklch(0.90 0.01 220);
+  --ring: oklch(0.58 0.18 230);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.985 0 0);
+  --sidebar: oklch(0.96 0.01 220);
+  --sidebar-foreground: oklch(0.12 0.01 250);
+  --sidebar-border: oklch(0.90 0.01 220);
+  --sidebar-ring: oklch(0.58 0.18 230);
+  --sidebar-primary: oklch(0.12 0.01 250);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: oklch(0.96 0.01 220);
+  --sidebar-accent-foreground: oklch(0.12 0.01 250);
+  --chart-1: oklch(0.58 0.18 230);
+  --chart-2: oklch(0.72 0.14 65);
+  --chart-3: oklch(0.45 0.15 230);
+  --chart-4: oklch(0.65 0.12 65);
+  --chart-5: oklch(0.35 0.10 250);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+  }
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [type="button"]:not(:disabled),
+  [type="submit"]:not(:disabled),
+  a[href] {
+    @apply cursor-pointer;
+  }
+}
+
+@layer components {
+  .container {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  .flex {
+    min-height: 0;
+    min-width: 0;
+  }
+  @media (min-width: 640px) {
+    .container {
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+    }
+  }
+  @media (min-width: 1024px) {
+    .container {
+      padding-left: 2rem;
+      padding-right: 2rem;
+      max-width: 1280px;
+    }
+  }
+}
+
+/* ============================================================
+   HERO SECTION
+   ============================================================ */
+.hero {
+  position: relative;
+  width: 100vw;
+  overflow: hidden;
+  margin-left: calc(50% - 50vw);
+}
+
+/* ============================================================
+   GLASS MORPHISM NAVBAR
+   ============================================================ */
+.glass-nav {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+}
+
+/* ============================================================
+   SCROLL ANIMATIONS
+   ============================================================ */
+.fade-up {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+  isolation: isolate;
+}
+.fade-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Staggered children */
+.fade-up.delay-1 { transition-delay: 0.1s; }
+.fade-up.delay-2 { transition-delay: 0.2s; }
+.fade-up.delay-3 { transition-delay: 0.3s; }
+.fade-up.delay-4 { transition-delay: 0.4s; }
+.fade-up.delay-5 { transition-delay: 0.5s; }
+
+/* ============================================================
+   SERVICE CARDS — Glass Morphism Hover
+   ============================================================ */
+.service-card {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.service-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+.service-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.08) 0%, transparent 60%);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.service-card:hover::after {
+  opacity: 1;
+}
+
+/* ============================================================
+   DIAGONAL SECTION DIVIDER
+   ============================================================ */
+.diagonal-top {
+  clip-path: polygon(0 5%, 100% 0, 100% 100%, 0 100%);
+  margin-top: -3rem;
+  padding-top: 5rem;
+}
+.diagonal-bottom {
+  clip-path: polygon(0 0, 100% 0, 100% 95%, 0 100%);
+  padding-bottom: 5rem;
+}
+
+/* ============================================================
+   AMBER CTA BUTTON
+   ============================================================ */
+.btn-amber {
+  background: oklch(0.72 0.14 65);
+  color: white;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+}
+.btn-amber:hover {
+  background: oklch(0.60 0.14 65);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(200, 140, 40, 0.35);
+}
+
+/* ============================================================
+   STAR RATING
+   ============================================================ */
+.star-filled { color: #f59e0b; }
+
+/* ============================================================
+   MOBILE BOTTOM BAR
+   ============================================================ */
+.mobile-bottom-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 90;
+  display: flex;
+}
+
+/* ============================================================
+   TESTIMONIAL CARD
+   ============================================================ */
+.testimonial-card {
+  border-left: 3px solid oklch(0.58 0.18 230);
+}
+
+/* ============================================================
+   ACCORDION FAQ
+   ============================================================ */
+.faq-item {
+  border-bottom: 1px solid oklch(0.90 0.01 220);
+  transition: background 0.2s ease;
+}
+.faq-item:hover {
+  background: oklch(0.98 0.005 220);
+}
+
+/* ============================================================
+   CONTACT FORM
+   ============================================================ */
+.contact-input {
+  border: 1.5px solid oklch(0.85 0.01 220);
+  border-radius: 0.5rem;
+  padding: 0.75rem 1rem;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.95rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  width: 100%;
+  background: white;
+}
+.contact-input:focus {
+  outline: none;
+  border-color: oklch(0.58 0.18 230);
+  box-shadow: 0 0 0 3px oklch(0.58 0.18 230 / 0.15);
+}
+
+/* ============================================================
+   TRUST BAR
+   ============================================================ */
+.trust-bar-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+}
